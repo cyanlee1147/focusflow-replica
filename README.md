@@ -6,19 +6,29 @@
 
 線上版：https://cyanlee1147.github.io/focusflow-replica/
 
+## 兩種模式
+- **正式版（#/login）**：Gmail 登入，只有後端白名單內的帳號能用。老師上傳影片會自動轉成逐字稿；學生可以貼 YouTube 公開影片連結或上傳 PDF。提問後由 Gemini 依教材回答，附上時間點或頁碼。
+- **示範版（#/demo）**：不用登入，資料只在瀏覽器，沒有接 AI。
+
+正式版的設定步驟見 [SETUP.md](SETUP.md)。沒有設定時，網站仍可使用示範版。
+
+## 正式版架構
+網頁（GitHub Pages）→ Apps Script（驗證登入、白名單、次數限制）→ Gemini（轉文字、向量、回答）與私人雲端硬碟（教材與索引）。
+金鑰、白名單都放在 Apps Script 的指令碼屬性，不在這個 repo。
+
 ## 開啟方式
 用瀏覽器直接開啟 `index.html`，不需安裝。
-修改 `style.css`、`data.js`、`app.js` 後，執行 `python3 build.py` 重新產生。
+修改 `style.css`、`config.js`、`data.js`、`app.js`、`live.js` 後，執行 `python3 build.py` 重新產生。
 
-## 示範帳號（密碼任意 4 個字以上，請勿輸入真實密碼）
+## 示範版帳號（密碼任意 4 個字以上，請勿輸入真實密碼）
 | 身分 | Email | 入口 |
 |---|---|---|
-| 學生 | student@demo.test | #/login |
-| 教師 | teacher@demo.test | #/login |
+| 學生 | student@demo.test | #/demo |
+| 教師 | teacher@demo.test | #/demo |
 | 管理員 | admin@demo.test | #/admin |
 
-## 與原系統的差異
-| 功能 | 原系統 | 練習版 |
+## 示範版與原系統的差異
+| 功能 | 原系統 | 示範版 |
 |---|---|---|
 | 前端 | React 19 + Vite | 原生 HTML / CSS / JavaScript |
 | 資料庫 | MongoDB Atlas | 瀏覽器 localStorage |
