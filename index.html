@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>FocusFlow 課程復刻練習版</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@700&display=swap">
+<style>
+:root{--or:#f14f21;--or2:#d83a0e;--plum:#381230;--plum2:#260c1e;--line:#ffffff17;--mut:#ffffff8c;--ok:#4ade80;--wait:#facc15;--err:#f87171;--info:#a5b4fc;--card:#1c0716c7;--el:#2e1226;--disp:"Space Grotesk","Noto Sans TC",sans-serif;--body:"Noto Sans TC","Microsoft JhengHei","微軟正黑體",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%}
+body{font:14px/1.6 var(--body);color:#fff;background:var(--plum);overflow-x:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 92% 20%,#c02f12 0,#a32a19cc 14%,transparent 42%),radial-gradient(circle at 8% 85%,#6a1140 0,transparent 36%),var(--plum)}
+.logo{display:inline-flex;align-items:center;gap:10px;font:700 18px Arial,sans-serif}.logo i{font-weight:400;color:#ffb27a;margin-left:3px}.logo svg{width:28px;height:28px}
+.tag{position:fixed;left:50%;bottom:8px;transform:translateX(-50%);z-index:60;font-size:12px;background:#12050eeb;border:1px solid var(--line);border-radius:50px;padding:3px 14px;color:#ffffffc4;white-space:nowrap;pointer-events:none}
+/* home */
+.home{position:relative;height:100vh;min-height:620px;overflow:hidden;background:radial-gradient(ellipse 34% 40% at 58% 2%,#ffc21a 0,#ff9a12 45%,transparent 100%),radial-gradient(ellipse 46% 62% at 52% 8%,#ff6a10 0,#ff5a1a 55%,transparent 100%),radial-gradient(ellipse 42% 52% at 88% 44%,#6d63ff 0,#7a6cff 50%,#d678e6 78%,transparent 100%),radial-gradient(ellipse 52% 70% at 78% 34%,#ff7a8a 0,#e06ac8 55%,transparent 90%),#47213a}
+.home:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.75;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+.home>*{position:absolute;z-index:1}.home .shape{inset:0;width:100%;height:100%}
+.glass{left:3.3%;top:9.3%;width:11.2%;height:32.2%;border-radius:36px;overflow:hidden;background:repeating-linear-gradient(90deg,#ffffff30 0 1px,#00000026 5px,transparent 9px),radial-gradient(ellipse 70% 14% at 65% 62%,#160a35 0,transparent 100%),radial-gradient(ellipse 60% 18% at 20% 72%,#ff6f5e,transparent 100%),linear-gradient(#a88497 0 25%,#ff6d58 45%,#2a0f45 58%,#d6abc0 80%,#1d0b36)}
+.home .logo{left:5.6%;top:12.6%;color:#160a12;font-size:1.9vw;z-index:2}.home .logo i{color:#160a12}.home .logo svg{width:2.8vw;height:2.8vw}
+.hs small{display:block;color:#ffffff8c;font-size:1.15vw}.hs b{font-size:2.9vw;line-height:1.3}
+.hero{left:48.5%;top:7.3%;width:49.5%;height:42.5%;border:2px solid #ffffff70;border-radius:24px;background:#6b5a7a40;backdrop-filter:blur(14px);padding:3.6vh 3.1vw;display:flex;flex-direction:column;justify-content:space-between}
+.hero small{letter-spacing:.24em;color:#ffffffa6;font-size:1.35vw}.hero h1{font-size:2.4vw;line-height:1.35}.hero p{color:#ffffffa8;font-size:1.55vw;line-height:1.8}
+.hero .row{display:flex;justify-content:space-between;align-items:center}
+.start{border:1px solid #ffffff59;background:#ffffff1a;border-radius:32px;padding:.8vw 2.6vw;letter-spacing:.4em;font-size:1.38vw;transition:.2s}.start:hover{background:#ffffff3a;transform:translateY(-2px)}
+.dots{display:flex}.dots span{width:3.7vw;height:3.7vw;border-radius:50%;border:2px solid #ffffff80;display:grid;place-items:center;background:var(--plum)}.dots span+span{background:var(--or);margin-left:-.7vw;color:#160a12}.dots svg{width:60%;height:60%}
+.slog{left:48.5%;top:60.5%}.slog h2{color:#1b0b20;font-size:2.7vw;letter-spacing:.06em;line-height:1.5}.slog p{font-weight:900;font-size:1.85vw;letter-spacing:.42em;line-height:1.65}
+.feat{left:48.5%;right:2%;top:85.7%;border-top:1px solid #ffffff24;padding-top:1.8vh;display:grid;grid-template-columns:repeat(3,1fr)}.feat b{display:block;font-size:1.3vw}.feat span{color:#ffffff80;font-size:1.1vw}
+/* auth */
+.auth{min-height:100vh;display:grid;grid-template-columns:1.3fr 1fr}.brand{padding:46px 60px 60px;display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid #ffffff0d}
+.brand small{color:#ffffff61;font-size:12px;letter-spacing:.1em}.brand h1{font-size:46px;font-weight:900;line-height:1.25;margin:12px 0}.brand h1 em{color:var(--or);font-style:normal;display:block}.brand p{color:#ffffff80;max-width:400px}
+.stats{display:flex;gap:12px}.stats div{background:#ffffff0d;border:1px solid var(--line);border-radius:14px;padding:12px 18px;font-size:12px;color:#ffffff73}.stats b{display:block;color:var(--or);font-size:21px;font-weight:900;line-height:1.3}
+.form{align-self:center;justify-self:center;width:min(360px,90vw);padding:40px 0}.form h2{font-size:26px}.sub{color:var(--mut);font-size:13px}
+.seg{display:flex;gap:6px;background:#ffffff0d;border-radius:13px;padding:4px;margin:26px 0 24px}.seg button{flex:1;height:39px;border-radius:10px;color:#ffffff80;font-weight:700;font-size:13px}.seg .on{background:var(--or);color:#fff}
+label.f{display:block;margin:0 0 18px;color:#ffffff99;font-size:12px;letter-spacing:.04em}
+.in{display:block;width:100%;margin-top:7px;min-height:46px;padding:11px 17px;border-radius:13px;border:1px solid #ffffff1f;background:#ffffff0e;color:#fff;font-size:14px;letter-spacing:0}select.in option{background:#110710}.in::placeholder{color:#ffffff59}textarea.in{min-height:90px;resize:vertical}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:8px 20px;border-radius:50px;font-weight:700;font-size:14px;background:#ffffff12;border:1px solid var(--line);white-space:nowrap;transition:.12s;color:#fff;text-decoration:none}.btn:hover:not(:disabled){background:#ffffff24}.btn.p{background:var(--or);border-color:transparent;box-shadow:0 8px 24px #f14f2140}.btn.p:hover:not(:disabled){background:var(--or2)}.btn.g{background:#0aa84f;border-color:transparent}.btn.d{color:#ff8b72;border-color:#f8717140}.btn.w{width:100%;min-height:50px}.btn.s{min-height:34px;padding:4px 13px;font-size:12px;border-radius:9px;font-weight:500}
+.lnk{color:#ffffffa6;font-size:13px;text-decoration:underline}.lnk.o{color:#ff7d57;text-decoration:none}.c{text-align:center}
+.demo{margin-top:16px;border:1px dashed #ffffff33;border-radius:12px;padding:10px 14px;font-size:12px;color:#ffffffa6}
+/* app */
+.app{display:grid;grid-template-columns:200px minmax(0,1fr);gap:30px;padding:14px 26px 70px 14px;min-height:100vh}
+.side{position:sticky;top:14px;height:calc(100vh - 28px);background:linear-gradient(#22091ceb,#12050eeb);border-radius:22px;padding:28px 16px 20px;display:flex;flex-direction:column}
+.side nav{margin-top:36px;display:grid;gap:5px}.side nav a{display:flex;align-items:center;gap:12px;color:#ffffff80;text-decoration:none;padding:10px 12px;border-radius:10px;border:1px solid transparent;font-size:14px}.side nav a:hover{color:#fff;background:#ffffff0a}.side nav a.on{color:#ff7040;background:#f14f2126;border-color:#f14f2140;box-shadow:inset -3px 0 0 -0px var(--or)}
+.me{margin-top:auto;text-align:left;background:#ffffff0d;border:1px solid var(--line);border-radius:13px;padding:10px 14px}.me small{color:var(--mut);display:block}.me b{overflow:hidden;text-overflow:ellipsis;display:block}
+.out{display:flex;gap:10px;color:#ffffff80;padding:14px 14px 0;font-size:13px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:4px 0 16px;border-bottom:1px solid #ffffff0d;margin-bottom:20px}.top h1{font-size:18px}.top div:last-child{display:flex;gap:10px}
+.ic{width:40px;height:40px;border-radius:12px;background:#ffffff0f;border:1px solid var(--line);display:grid;place-items:center;position:relative}.ic i{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:9px;background:var(--or);font:700 11px/18px var(--body)}
+.av{width:40px;height:40px;border-radius:50%;background:var(--or2) center/cover;font-weight:700}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}.head h2{font-size:17px}.head>div{display:flex;gap:10px;flex-wrap:wrap}.head .in{margin:0;width:auto;min-height:40px;padding:6px 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;align-items:start}.g2.st{align-items:stretch}
+.kpi small{color:var(--mut);display:block;font-size:12px}.kpi b{font:900 32px/1.35 var(--disp);color:var(--or)}
+.card h3{font-size:15px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
+.it{display:flex;align-items:center;gap:12px;background:#ffffff0a;border:1px solid #ffffff0d;border-radius:12px;padding:11px 14px;margin-bottom:9px;width:100%;text-align:left}.it>div{flex:1}.it b{display:block;font-size:14px}.it small{color:var(--mut)}button.it:hover,.it.on{background:#f14f211f;border-color:#f14f2159}
+.pill{display:inline-block;border-radius:50px;padding:2px 11px;font-size:12px;font-weight:700;background:#4ade8024;color:var(--ok);white-space:nowrap}.pill.wait{background:#facc1524;color:var(--wait)}.pill.err{background:#f8717124;color:var(--err)}.pill.info{background:#a5b4fc24;color:var(--info)}
+.bar{height:5px;border-radius:5px;background:#ffffff14;margin:7px 0 18px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);border-radius:5px}
+.pr{display:flex;justify-content:space-between}
+.tw{overflow-x:auto;padding:6px 18px}table{width:100%;border-collapse:collapse}th{font-size:12px;color:var(--mut);text-align:left;font-weight:500;padding:12px 8px;white-space:nowrap}td{padding:12px 8px;border-top:1px solid #ffffff0d;vertical-align:middle}td small{color:var(--mut);display:block}td .btn{margin-right:6px}td select.in{margin:0;min-height:36px;padding:4px 10px;width:auto}
+.fab{position:fixed;right:22px;bottom:22px;display:grid;gap:9px;z-index:20}.fab .btn{box-shadow:0 8px 24px #0007}.fab .v{background:#7038e8;border-color:transparent}
+.learn{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}
+.pl{border-radius:16px;overflow:hidden;background:#000;border:1px solid var(--line)}.scr{aspect-ratio:16/9;background:#f7f4f1;color:#241420;padding:6% 7%;display:flex;flex-direction:column;justify-content:center;position:relative}.scr small{color:var(--or2);font-weight:700}.scr h2{font-size:clamp(17px,2.2vw,28px);line-height:1.4;margin:6px 0 10px}.scr p{font-size:clamp(12px,1.2vw,16px);color:#54424e}.pl video{display:block;width:100%;aspect-ratio:16/9}
+.ctl{display:flex;align-items:center;gap:12px;padding:8px 14px;font-variant-numeric:tabular-nums;font-size:13px}.ctl input{flex:1;accent-color:var(--or)}
+.qa{margin-top:14px;padding:0;overflow:hidden}.qa>div{padding:16px 18px}.log{max-height:460px;overflow:auto}.msg{margin-bottom:14px}.msg.u{margin-left:auto;width:fit-content;max-width:80%;background:#f14f2133;border:1px solid #f14f2159;border-radius:14px 14px 3px 14px;padding:8px 14px}.msg.a{background:#ffffff0a;border-radius:14px;padding:13px 15px;line-height:1.8}
+.src{display:block;width:100%;text-align:left;padding:8px 12px;border-radius:9px;background:#0003;border:1px solid var(--line);margin-top:7px;font-size:13px}.src:hover{border-color:var(--or)}.src em{color:#ff7d57;font-style:normal;font-variant-numeric:tabular-nums;margin-right:8px}
+.ask{background:#12050eeb;border-top:1px solid var(--line)}.ask form{display:flex;gap:10px}.ask .in{margin:0}.ask small{display:flex;justify-content:space-between;color:var(--mut);margin-top:6px}
+.dt i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--or);margin-right:4px;animation:b 1s infinite alternate}.dt i:nth-child(2){animation-delay:.2s}.dt i:nth-child(3){animation-delay:.4s}@keyframes b{to{opacity:.2}}
+.qr{background:#fff;border-radius:16px;padding:14px;width:190px;margin:0 auto 12px}.qr svg{display:block;width:100%}
+.line{background:#8cabd8;border-radius:16px;overflow:hidden;color:#111;display:flex;flex-direction:column;height:470px}.line header{background:#273246;color:#fff;padding:10px 16px;font-weight:700}.line .m{flex:1;overflow:auto;padding:14px}.line .m p{background:#fff;border-radius:14px;padding:8px 12px;margin-bottom:9px;max-width:82%;width:fit-content;white-space:pre-line;font-size:13px}.line .m p.u{background:#8de055;margin-left:auto}.line form{display:flex;background:#fff;padding:8px;gap:8px}.line input{flex:1;border:0;background:#eef0f4;border-radius:18px;padding:8px 14px;color:#111}.line form button{color:#06a24b;font-weight:700;padding:0 10px}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}.sh{text-align:left;padding:0;overflow:hidden}.sh>div:last-child{padding:12px 14px}.sh small{color:var(--mut);display:block}
+.ph{aspect-ratio:9/16;background:radial-gradient(circle at 50% 70%,#f14f21,transparent 60%),linear-gradient(#0b2036,#260c1e);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;position:relative;font-weight:700;font-size:19px;line-height:1.55}.ph span{position:absolute;top:12px;left:12px;font-size:11px;background:#0008;border-radius:6px;padding:2px 8px}
+.drop{border:1.5px dashed #ffffff40;border-radius:18px;padding:42px 20px;text-align:center;display:block;cursor:pointer;background:#ffffff08}.drop:hover,.drop.on{border-color:var(--or)}.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.step{display:flex;gap:10px;padding:7px 0;color:#ffffff73}.step.on{color:#fff}.step i{width:22px;height:22px;border-radius:50%;background:#ffffff14;text-align:center;font:700 12px/22px var(--body)}.step.on i{background:var(--or)}
+.stp{display:flex;margin:18px 0 22px}.stp div{flex:1;text-align:center;font-size:13px;color:var(--mut);position:relative}.stp i{display:block;margin:0 auto 6px;width:28px;height:28px;border-radius:50%;background:#4a2440;font:700 13px/28px var(--body);position:relative;z-index:1}.stp .on{color:#fff}.stp .on i{background:var(--or);color:#fff}.stp div+div:before{content:"";position:absolute;height:2px;background:#ffffff26;top:13px;left:-50%;width:100%}.stp div.on+div.on:before,.stp div.on:before{background:var(--or)}
+.tabs{display:flex;border-bottom:1px solid var(--line);margin:-20px -20px 18px}.tabs button{flex:1;padding:13px;font-weight:700;color:#ffffff80}.tabs .on{color:#fff;box-shadow:inset 0 -2px var(--or)}
+pre{background:#ffffff0d;border:1px solid var(--line);border-radius:12px;padding:16px;white-space:pre-wrap;font:13px/1.8 var(--body);max-height:420px;overflow:auto;margin:14px 0 0}
+.mask{position:fixed;inset:0;background:#0009;z-index:70;display:grid;place-items:center;padding:16px;overflow:auto}.modal{background:#331529;border:1px solid var(--line);border-radius:20px;padding:24px;width:min(520px,100%);box-shadow:0 24px 60px #0008;max-height:90vh;overflow:auto}.modal h3{font-size:18px;margin-bottom:16px;display:flex;justify-content:space-between}.acts{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#110710;border:1px solid var(--or);border-radius:12px;padding:10px 20px;z-index:90;max-width:90vw}
+.ck{display:flex;gap:10px;margin:9px 0;align-items:flex-start}.ck input{accent-color:var(--or);width:17px;height:17px;margin-top:3px;flex:none}
+.emp{padding:34px;text-align:center;color:var(--mut)}
+@media(max-width:900px){.auth{grid-template-columns:1fr}.brand{display:none}.app{grid-template-columns:minmax(0,1fr);gap:14px;padding:10px 14px 140px}.side{position:static;height:auto;padding:14px}.side nav{margin-top:12px;display:flex;overflow-x:auto}.side nav a{white-space:nowrap;flex:none}.fab{right:12px;bottom:40px;grid-auto-flow:column}.fab .btn{min-height:44px;padding:6px 14px;font-size:13px}.me{margin-top:10px}.g4{grid-template-columns:1fr 1fr}.g2,.learn{grid-template-columns:minmax(0,1fr)}
+.home{height:auto;min-height:100vh;padding:20px 18px 60px}.home>*{position:relative;inset:auto;left:0;top:0;width:auto;height:auto}.home .shape,.glass,.hs{display:none}.home .logo{font-size:22px;margin-bottom:26px;color:#160a12}.home .logo svg{width:30px;height:30px}.hero{gap:18px;padding:24px}.hero small{font-size:13px}.hero h1{font-size:24px}.hero p{font-size:15px}.start{font-size:15px;padding:12px 26px}.dots span{width:42px;height:42px}.slog{margin:34px 0}.slog h2{font-size:23px;color:#fff}.slog p{font-size:16px;letter-spacing:.15em}.feat{gap:10px}.feat b{font-size:14px}.feat span{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><div class="bg"></div><div id="app"></div><div class="tag">課程復刻練習版｜原作：北商資管 第 115413 組</div>
+<script>
+// 示範資料：課程內容、帳號與紀錄皆為練習用途自行撰寫
+const T=(s)=>s.trim().split('\n').map(l=>{const m=l.match(/^(\d+):(\d+)\s+(.+)$/);return {t:+m[1]*60+ +m[2],text:m[3]}});
+const SEED={
+users:[
+{id:'u1',name:'示範學生',email:'student@demo.test',role:'student',limit:null,on:true,joined:'2026/9/21',line:false},
+{id:'u2',name:'示範教師',email:'teacher@demo.test',role:'teacher',limit:null,on:true,joined:'2026/8/1',line:false},
+{id:'u3',name:'示範管理員',email:'admin@demo.test',role:'admin',limit:null,on:true,joined:'2026/8/1',line:false},
+{id:'u4',name:'同學 A',email:'a@demo.test',role:'student',limit:null,on:true,joined:'2026/9/22',line:true},
+{id:'u5',name:'同學 B',email:'b@demo.test',role:'student',limit:10,on:true,joined:'2026/9/23',line:false}],
+courses:[
+{id:'c1',name:'AI 入門基礎課',desc:'從自然語言處理到大語言模型',status:'已發布',teacher:'u2',date:'2026/9/1',students:['u1','u4','u5']},
+{id:'c2',name:'影片處理工具 - OpenCV',desc:'影像讀取、處理與物件偵測',status:'已發布',teacher:'u2',date:'2026/9/6',students:['u1','u4']},
+{id:'c3',name:'Marketing',desc:'尚未上傳影片',status:'草稿',teacher:'u2',date:'2026/9/28',students:[]}],
+videos:[
+{id:'v1',title:'第一講：什麼是自然語言處理',courses:['c1'],status:'完成',date:'2026/9/1',dur:480,segs:T(`
+0:00 自然語言就是人類平常說話和書寫用的語言，例如中文、英文、日文。它是自然演變出來的，和人工設計的程式語言不同。
+1:10 程式語言有嚴格的語法，少一個符號就無法執行；自然語言則常有省略、歧義和語氣，同一句話在不同情境可以有不同意思。
+2:30 自然語言處理簡稱 NLP，目的是讓電腦能分析、理解並產生人類的語言。常見應用有機器翻譯、語音助理、情緒分析和問答系統。
+4:20 處理中文的第一步通常是斷詞，因為中文的詞和詞之間沒有空格。斷詞錯誤會讓後面的理解也跟著出錯。
+6:05 早期的 NLP 依靠人工寫規則，後來改用統計方法，現在則以深度學習模型為主流。`)},
+{id:'v2',title:'第二講：詞向量與語意',courses:['c1'],status:'完成',date:'2026/9/8',dur:540,segs:T(`
+0:00 電腦只看得懂數字，所以要先把文字轉換成數字，這個過程叫做向量化，也稱為 embedding。
+1:35 詞向量會把意思相近的詞放在相近的位置，例如國王和皇后的向量距離，會比國王和香蕉更近。
+3:20 比較兩個向量是否相似，常用餘弦相似度。它計算兩個向量的夾角，數值越接近 1 代表語意越相近。
+5:10 語意搜尋就是把問題和文件都轉成向量，再找出最相似的內容，所以就算用字不同也可能找得到。
+7:15 詞向量的限制是同一個詞只有一個向量，無法分辨蘋果是水果還是公司，後來的模型會依上下文產生不同的向量。`)},
+{id:'v3',title:'第三講：大語言模型與 GPT',courses:['c1'],status:'完成',date:'2026/9/15',dur:600,segs:T(`
+0:00 大語言模型簡稱 LLM，是用大量文字訓練出來的模型，核心能力是根據前文預測下一個詞。
+1:40 GPT 是 Generative Pre-trained Transformer 的縮寫，意思是生成式、預先訓練，並且使用 Transformer 架構。
+3:15 Transformer 的關鍵是注意力機制，它讓模型在讀每個詞的時候，判斷句子裡哪些詞比較重要。
+5:30 ChatGPT 是在 GPT 模型上，再用人類回饋進行微調，讓回答更符合人的需求和對話習慣。
+7:40 模型有時會產生幻覺，也就是說出聽起來合理但其實錯誤的內容，所以重要資訊一定要查證來源。`)},
+{id:'v4',title:'第四講：RAG 與 AI 倫理',courses:['c1'],status:'完成',date:'2026/9/22',dur:570,segs:T(`
+0:00 RAG 是檢索增強生成，做法是先從資料庫找出相關片段，再請語言模型根據這些片段回答，可以減少幻覺。
+2:05 建立 RAG 時要先把長文件切成小片段。片段太短會缺少上下文，太長則會混入不相關的內容。
+4:00 AI 的道德問題包含偏見、隱私、著作權和責任歸屬。訓練資料如果有偏見，模型的判斷也會帶有偏見。
+6:10 要降低 AI 的道德風險，可以檢查訓練資料、保留人工審核、標示 AI 生成內容，並讓使用者知道資料如何被使用。`)},
+{id:'v5',title:'第一講：OpenCV 安裝與讀取影像',courses:['c2'],status:'完成',date:'2026/9/6',dur:420,segs:T(`
+0:00 OpenCV 是開放原始碼的電腦視覺函式庫，可以處理圖片和影片，支援 Python 和 C++。
+1:20 在 Python 安裝 OpenCV 可以使用 pip install opencv-python，程式中用 import cv2 載入。
+2:45 讀取圖片使用 cv2.imread，顯示圖片使用 cv2.imshow。如果路徑錯誤，imread 會回傳 None 而不是直接報錯。
+4:50 OpenCV 讀進來的顏色順序是 BGR，不是常見的 RGB，所以搭配其他套件顯示時顏色可能會不對，要用 cvtColor 轉換。`)},
+{id:'v6',title:'第二講：灰階、模糊與邊緣偵測',courses:['c2'],status:'完成',date:'2026/9/13',dur:480,segs:T(`
+0:00 灰階處理會把三個顏色通道變成一個亮度通道，資料量變少，後續運算也比較快。
+1:50 高斯模糊可以降低影像雜訊，核心大小必須是奇數，數字越大畫面越模糊。
+3:40 Canny 邊緣偵測會找出亮度變化明顯的地方，需要設定高低兩個門檻值，門檻太低會抓到很多雜訊。
+5:50 二值化是把影像變成只有黑和白，常用在文字辨識之前的前處理。`)},
+{id:'v7',title:'第三講：OpenCV 與 YOLO 物件偵測',courses:['c2'],status:'完成',date:'2026/9/20',dur:510,segs:T(`
+0:00 YOLO 是 You Only Look Once 的縮寫，是一種物件偵測模型，看一次畫面就能同時找出物件的位置和類別。
+2:00 OpenCV 和 YOLO 的差異在於，OpenCV 是影像處理工具箱，YOLO 是負責辨識物件的深度學習模型，兩者常常一起使用。
+4:10 常見流程是用 OpenCV 讀取攝影機的每一幀畫面，交給 YOLO 偵測，再用 OpenCV 把方框和名稱畫回畫面。
+6:30 信心分數代表模型對偵測結果的把握，門檻設太低會有誤判，設太高則會漏掉物件。`)}],
+watched:{u1:['v1','v2','v5']},
+chats:[{id:'h1',uid:'u1',cid:'c1',date:'2026/12/20',msgs:[]}],
+qlog:[
+{uid:'u4',cid:'c1',q:'什麼是大語言模型？',hit:true,refs:['v3'],at:'2026/12/18'},
+{uid:'u5',cid:'c1',q:'大語言模型是什麼？',hit:true,refs:['v3'],at:'2026/12/19'},
+{uid:'u4',cid:'c1',q:'AI 有什麼道德問題？',hit:true,refs:['v4'],at:'2026/12/19'},
+{uid:'u1',cid:'c1',q:'什麼是自然語言？',hit:true,refs:['v1'],at:'2026/12/20'},
+{uid:'u1',cid:'c2',q:'OpenCV 和 YOLO 的差異？',hit:true,refs:['v7'],at:'2026/12/22'},
+{uid:'u5',cid:'c1',q:'期末考什麼時候？',hit:false,refs:[],at:'2026/12/23'}],
+scripts:[
+{id:'s1',cid:'c1',topic:'什麼是大語言模型？',ver:1,status:'已上架',meta:0},
+{id:'s2',cid:'c1',topic:'AI 有什麼道德問題？',ver:1,status:'已生成',meta:0}],
+shorts:[
+{id:'k1',sid:'s1',cid:'c1',title:'什麼是大語言模型？',status:'已上架',date:'2026/12/10',lines:['大語言模型到底在做什麼？','它讀過大量文字','核心能力：預測下一個詞','所以能聊天、寫作、翻譯','但它也會說錯','重要資訊，記得查證！']},
+{id:'k2',sid:null,cid:'c2',title:'OpenCV 跟 YOLO 的關係是什麼？',status:'已上架',date:'2026/12/15',lines:['OpenCV？YOLO？','OpenCV 是影像工具箱','YOLO 是辨識物件的模型','OpenCV 讀畫面','YOLO 找物件','兩個是好搭檔！']},
+{id:'k3',sid:'s2',cid:'c1',title:'AI 有什麼道德問題？',status:'待審核',date:'2026/12/24',lines:['AI 會有偏見嗎？','會，資料有偏見，AI 就有','還有隱私和著作權','出錯了誰負責？','保留人工審核','標示 AI 生成內容']}],
+notes:[
+{id:'n1',to:'student',title:'歡迎使用',body:'可以從「我的課程」開始看影片與提問。',at:'2026/12/20',read:[]},
+{id:'n2',to:'teacher',title:'有短影片待審核',body:'「AI 有什麼道德問題？」已送審。',at:'2026/12/24',read:[],go:'#/app/review'}],
+reports:[
+{id:'r1',uid:'u1',type:'畫面操作',level:'低',body:'希望影片區可以放大一點',status:'待處理',at:'2026/12/22'},
+{id:'r2',uid:'u4',type:'課程或影片',level:'高',body:'影片播放到一半會卡住',status:'已解決',at:'2026/12/18'}],
+events:[{type:'登入',uid:'u4',cid:null,at:'2026/12/23'},{type:'點開影片',uid:'u1',cid:'c2',at:'2026/12/22'},{type:'提問',uid:'u1',cid:'c2',at:'2026/12/22'},{type:'短影音',uid:'u4',cid:'c1',at:'2026/12/19'}]
+};
+</script><script>
+// ===== 狀態 =====
+const KEY='ff-replica-v1',clone=o=>JSON.parse(JSON.stringify(o));
+let S,ui={},FILES={},timer=null,play={vid:null,t:0,on:false,sp:1};
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S)S=Object.assign(clone(SEED),{me:null});
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const id=()=>'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const today=()=>{const d=new Date();return d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate()};
+const mm=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+const me=()=>S.users.find(u=>u.id===S.me),user=i=>S.users.find(u=>u.id===i)||{name:'已刪除'},course=i=>S.courses.find(c=>c.id===i),video=i=>S.videos.find(v=>v.id===i);
+const cname=i=>course(i)?.name||'內容已下架',vids=c=>S.videos.filter(v=>v.courses.includes(c));
+const ROLE={student:'學生',teacher:'教師',admin:'管理員'};
+const log=(type,cid=null)=>S.events.unshift({type,uid:S.me,cid,at:today()});
+// ===== 圖示 =====
+const P={home:'M3 11l9-8 9 8v10h-6v-6H9v6H3z',book:'M5 4h14v16H7a2 2 0 0 1-2-2zM5 17h14',chat:'M4 5h16v11H10l-5 4v-4H4z',play:'M7 4l12 8-12 8z',up:'M7 18a4 4 0 0 1 0-8 5 5 0 0 1 10-1 4.5 4.5 0 0 1 0 9M12 20v-8M9 15l3-3 3 3',film:'M4 4h16v16H4zM8 4v16M16 4v16M4 12h16',users:'M9 11a3.500 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2 20c0-4 3-6 7-6s7 2 7 6M16 4a3.500 3.5 0 0 1 0 7M18 14c3 1 4 3 4 6',chart:'M4 20V10M10 20V4M16 20v-8M21 20H3',bell:'M6 17V11a6 6 0 0 1 12 0v6l2 1H4zM10 21h4',out:'M10 4H4v16h6M9 12h11M16 8l4 4-4 4',re:'M20 11a8 8 0 0 0-14-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4l2-2M20 20v-5h-5',clip:'M6 5h12v16H6zM9 3h6v4H9zM9 12h6M9 16h6'};
+const I=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+const LOGO=`<span class="logo"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><circle cx="14" cy="14" r="10"/><path d="M21.500 21.500L29 29"/><circle cx="14" cy="14" r="2.6" fill="currentColor"/></svg><span>focus <i>flow</i></span></span>`;
+const pill=s=>`<span class="pill ${/待|處理中|草稿|模擬中|^中$/.test(s)?'wait':/失敗|退回|停用|高|查無/.test(s)?'err':/封存|結案|凍結/.test(s)?'info':''}">${esc(s)}</span>`;
+const toast=t=>{$('.toast')?.remove();const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),2800)};
+const opt=(a,v)=>a.map(x=>{const[k,n]=Array.isArray(x)?x:[x,x];return `<option value="${esc(k)}" ${k===v?'selected':''}>${esc(n)}</option>`}).join('');
+const modal=h=>{closeM();const d=document.createElement('div');d.className='mask';d.innerHTML=`<div class="modal" role="dialog" aria-modal="true">${h}</div>`;document.body.append(d);d.querySelector('input,select,textarea,button')?.focus()};
+const closeM=()=>$('.mask')?.remove();
+const mh=t=>`<h3>${esc(t)}<button data-a="close" aria-label="關閉">✕</button></h3>`;
+const confirmM=(t,b,a,i)=>modal(mh(t)+`<p>${esc(b)}</p><div class="acts"><button class="btn" data-a="close">取消</button><button class="btn p" data-a="${a}" data-i="${i}">確認</button></div>`);
+
+// ===== 檢索：字元 bigram + TF-IDF + 餘弦相似度 =====
+const STOP=/什麼時候|時候|差在哪裡|差在哪|哪裡|什麼是|是什麼|什麼|為什麼|為何|如何|怎麼樣|怎麼|怎樣|可以|請問|請你|請|說明|解釋|詳細|介紹|一下|有哪些|哪些|意思|的|嗎|呢|了|是|我|你|和|與|跟|在|要|會|有|那|它|這/g;
+function grams(s){s=s.toLowerCase();const g=s.match(/[a-z0-9]+/g)||[];
+ for(const r of s.replace(STOP,' ').match(/[\u4e00-\u9fff]+/g)||[]){if(r.length===1)g.push(r);for(let i=0;i<r.length-1;i++)g.push(r.slice(i,i+2))}return g}
+function search(q,cid,k=3){
+ const docs=vids(cid).filter(v=>v.status==='完成').flatMap(v=>v.segs.map((s,i)=>({v,t:s.t,end:v.segs[i+1]?.t??v.dur,text:s.text,g:grams(v.title.replace(/^.*?：/,'')+' '+s.text)})));
+ const df={};docs.forEach(d=>new Set(d.g).forEach(x=>df[x]=(df[x]||0)+1));
+ const vec=g=>{const m={};g.forEach(x=>m[x]=(m[x]||0)+1);for(const x in m)m[x]=(1+Math.log(m[x]))*Math.log(1+(docs.length+1)/(df[x]||1));return m};
+ const Q=vec(grams(q)),n=m=>Math.sqrt(Object.values(m).reduce((a,b)=>a+b*b,0))||1,nq=n(Q);
+ const known=Object.keys(Q).filter(x=>df[x]).reduce((a,x)=>a+Q[x]**2,0)/nq**2; // 問題中有多少字詞出現在教材
+ const r=docs.map(d=>{const D=vec(d.g);let s=0;for(const x in Q)if(D[x])s+=Q[x]*D[x];return{...d,score:s/nq/n(D)}}).sort((a,b)=>b.score-a.score);
+ if(!r.length||r[0].score<.1||known<.12)return[];
+ return r.slice(0,k).filter(x=>x.score>=Math.max(.08,r[0].score*.45));
+}
+function answer(q,cid,prev){
+ const follow=prev&&/^(那|它|這|還有|為什麼會)/.test(q),hits=search(follow?prev+' '+q:q,cid);
+ if(!hits.length)return{role:'a',text:'目前資料庫片段不足以回答這個問題。可以換個說法，或確認問題是否屬於這門課的範圍。',src:[]};
+ return{role:'a',text:'根據課程片段：'+hits[0].text+(hits[1]&&hits[1].score>hits[0].score*.8?'\n\n另外，課程也提到：'+hits[1].text:''),src:hits.map(h=>({v:h.v.id,t:h.t,end:h.end,text:h.text,s:+h.score.toFixed(2)}))};
+}
+const usedToday=u=>S.qlog.filter(x=>x.uid===u&&x.at===today()).length,limit=u=>u.limit===null?5:u.limit;
+const quota=u=>limit(u)===-1||usedToday(u.id)<limit(u);
+function record(q,cid,a){S.qlog.push({uid:S.me,cid,q,hit:!!a.src.length,refs:[...new Set(a.src.map(x=>x.v))],at:today()});log('提問',cid)}
+S.chats.forEach(c=>{if(!c.msgs.length&&course(c.cid)){const q='什麼是自然語言？';c.msgs=[{role:'u',text:q},answer(q,c.cid)]}});
+
+// ===== 公開頁 =====
+const home=()=>`<main class="home"><svg class="shape" viewBox="0 0 1211 908" preserveAspectRatio="none" aria-hidden="true"><path fill="#f14f21" d="M97 24H243Q293 24 293 74V177Q293 227 343 227H490Q540 227 540 277V380Q540 430 490 430H343Q293 430 293 380V277Q293 227 243 227H97Q47 227 47 177V74Q47 24 97 24Z"/><path fill="#3a1830" d="M343 512H490Q540 512 540 562V665Q540 715 490 715H343Q293 715 293 765V868Q293 918 243 918H97Q47 918 47 868V765Q47 715 97 715H243Q293 715 293 665V562Q293 512 343 512Z"/></svg>
+<div class="glass"></div>${LOGO}
+<div class="hs" style="left:25.4%;top:61.5%"><small>影片問答</small><b>AI</b></div><div class="hs" style="left:9.5%;top:84.5%"><small>行動提問</small><b>LINE</b></div>
+<section class="hero"><small>FOCUS FLOW</small><h1>AI 驅動的教學影片語意檢索系統</h1><p>整合語音轉文字、向量檢索與生成式 AI 技術自動建立影片語意索引 並精準定位知識片段提升學習效率與資訊存取準確性</p><div class="row"><button class="start" data-go="#/login">立即開始</button><div class="dots" aria-hidden="true"><span><svg viewBox="0 0 24 24" fill="#fff">${Array.from({length:12},(_,i)=>`<circle cx="${12+8*Math.cos(i*.5236)}" cy="${12+8*Math.sin(i*.5236)}" r="1"/>`).join('')}<circle cx="12" cy="12" r="2.5" fill="#000"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21V7M12 15l-5-4V6M12 13l5-4V4M9 21h6"/><circle cx="12" cy="5" r="1.5"/><circle cx="7" cy="4.5" r="1.5"/><circle cx="17" cy="3" r="1.5"/></svg></span></div></div></section>
+<section class="slog"><h2>重新定義你理解知識的方式</h2><p>讓影片不只是播放，而是回應<br>現在就開始與知識互動</p></section>
+<section class="feat"><div><b>個人學習儀表板</b><span>追蹤進度</span></div><div><b>上傳影片</b><span>自動建立知識索引</span></div><div><b>LINE 即時提問</b><span>秒回重點片段</span></div></section></main>`;
+const auth=(eye,a,b,c,desc,form)=>`<main class="auth"><section class="brand">${LOGO}<div><small>${eye}</small><h1>${a}<em>${b}</em>${c}</h1><p>${desc}</p></div><div class="stats"><div><b>AI</b>影片問答</div><div><b>LINE</b>行動提問</div><div><b>Vector</b>語意索引</div></div></section><section class="form">${form}</section></main>`;
+const DESC='整合語音轉文字、向量檢索與生成式 AI 技術，自動建立影片語意索引，精準定位知識片段。';
+const login=()=>{const r=ui.role||'student',e={student:'student@demo.test',teacher:'teacher@demo.test'}[r];return auth('AI 教學影片問答平台','讓學習','智慧化','從這裡開始',DESC,`<h2>歡迎回來</h2><p class="sub">選擇身份後登入系統</p><div class="seg">${['student','teacher'].map(x=>`<button data-a="role" data-i="${x}" class="${x===r?'on':''}" aria-pressed="${x===r}">${ROLE[x]}</button>`).join('')}</div>
+<form data-f="login"><label class="f">EMAIL<input class="in" type="email" name="email" value="${e}" placeholder="your@school.edu" required></label><label class="f">密碼<input class="in" type="password" name="pw" autocomplete="off" placeholder="••••••••" required></label><p style="text-align:right;margin:-10px 0 16px"><button type="button" class="lnk" data-a="forgot">忘記密碼？</button></p><button class="btn p w">登入系統</button></form><p class="c sub" style="margin:14px 0">沒有帳號？ <button class="lnk" data-go="#/register">立即註冊</button></p><button class="btn w" style="min-height:41px" data-go="#/">← 返回首頁</button><div class="demo">練習版：任意輸入 4 個字以上即可登入，請勿輸入真實密碼。<br>管理員入口：<a class="lnk" href="#/admin">#/admin</a></div>`)};
+const register=()=>auth('立即開始','加入','Focus Flow','開啟智慧學習','註冊學生帳號，等老師加入修課名單後即可上課。',`<h2>建立學生帳號</h2><p class="sub">教師帳號由管理員建立</p><br><form data-f="register"><label class="f">姓名<input class="in" name="name" required maxlength="30"></label><label class="f">EMAIL<input class="in" type="email" name="email" required></label><label class="f">密碼（至少 8 碼）<input class="in" type="password" name="pw" minlength="8" autocomplete="off" required></label><label class="f">確認密碼<input class="in" type="password" name="pw2" autocomplete="off" required></label><button class="btn p w">建立帳號</button></form><p class="c sub" style="margin-top:14px">已有帳號？ <button class="lnk" data-go="#/login">返回登入</button></p><div class="demo">練習版不會保存密碼，請勿輸入真實密碼。</div>`);
+const adminLogin=()=>auth('ADMIN','管理員','後台入口','',DESC,`<h2>管理員登入</h2><p class="sub">此入口僅供管理員使用</p><br><form data-f="admin"><label class="f">EMAIL<input class="in" type="email" name="email" value="admin@demo.test" required></label><label class="f">密碼<input class="in" type="password" name="pw" autocomplete="off" required></label><button class="btn p w">登入管理後台</button></form><div class="demo">練習版：任意輸入 4 個字以上即可登入，請勿輸入真實密碼。</div>`);
+
+// ===== 共用外框 =====
+const NAV={student:[['home','總覽','home'],['courses','我的課程','book'],['line','LINE 提問','chat'],['shorts','教學短片','play']],
+teacher:[['home','總覽','home'],['manage','課程管理','film'],['upload','上傳影片','up'],['scripts','短影片腳本','book'],['review','短影片審核','play']],
+admin:[['home','系統總覽','home'],['users','使用者','users'],['manage','課程','book'],['videos','影片','film'],['reports','問題回報','chat'],['stats','使用統計','chart']]};
+const myNotes=()=>S.notes.filter(n=>n.to===me().role||n.to===me().id);
+function shell(t,sub,body,cur){const u=me(),n=myNotes().filter(x=>!x.read.includes(u.id)).length;
+return `<div class="app"><aside class="side"><a href="#/app/home" style="color:inherit;text-decoration:none">${LOGO}</a><nav aria-label="主選單">${NAV[u.role].map(([k,l,i])=>`<a href="#/app/${k}" class="${k===cur?'on':''}">${I(i)}${l}</a>`).join('')}</nav><button class="me" data-go="#/app/profile"><small>● ${ROLE[u.role]}</small><b>${esc(u.name)}</b></button><button class="out" data-a="logout">${I('out')}登出</button></aside>
+<main><header class="top"><div><h1>${t}</h1><span class="sub">${sub}</span></div><div><button class="ic" data-a="notes" aria-label="通知，${n} 則未讀">${I('bell')}${n?`<i>${n}</i>`:''}</button><button class="av" data-go="#/app/profile" aria-label="個人資料" ${u.photo?`style="background-image:url(${esc(u.photo)})"`:''}>${u.photo?'':esc(u.name[0])}</button></div></header>${body}</main></div>${u.role!=='admin'?`<div class="fab"><button class="btn v" data-a="feedback">${I('clip')}意見回饋</button><button class="btn p" data-a="report">${I('chat')}回報問題</button></div>`:''}`}
+const kpi=a=>`<section class="g4">${a.map(([l,v,s])=>`<div class="card kpi"><small>${l}</small><b>${v}</b><small>${s}</small></div>`).join('')}</section>`;
+const row=(ic,t,s,r)=>`<div class="it">${I(ic)}<div><b>${esc(t)}</b><small>${esc(s)}</small></div>${r}</div>`;
+const segN=v=>v.segs.length,prog=c=>{const v=vids(c.id),w=S.watched[S.me]||[];return v.length?Math.round(v.filter(x=>w.includes(x.id)).length/v.length*100):0};
+const myCourses=()=>S.courses.filter(c=>c.students.includes(S.me)&&c.status==='已發布'),taught=()=>me().role==='admin'?S.courses:S.courses.filter(c=>c.teacher===S.me);
+const weekAgo=()=>{const d=new Date();d.setDate(d.getDate()-7);return d};
+const V={};
+V.student_home=()=>{const cs=myCourses(),q=S.qlog.filter(x=>x.uid===S.me),avg=cs.length?Math.round(cs.reduce((a,c)=>a+prog(c),0)/cs.length):0;
+return shell('總覽','歡迎回來，'+esc(me().name),kpi([['本週提問次數',q.filter(x=>new Date(x.at)>=weekAgo()).length,'最近 7 天 · 網頁＋LINE'],['平均完成進度',avg+'%',cs.length+' 門課程平均'],['累計提問次數',q.length,'開始使用至今'],['回答命中率',q.length?Math.round(q.filter(x=>x.hit).length/q.length*100)+'%':'0%','成功回答 ÷ 累計提問']])+
+`<section class="g2 st"><div class="card"><h3>課程進度<button class="lnk o" data-go="#/app/courses">查看全部</button></h3>${cs.map(c=>`<div class="pr"><b>${esc(c.name)}</b><span>${prog(c)}%</span></div><div class="bar"><i style="width:${prog(c)}%"></i></div>`).join('')||'<p class="emp">尚未加入課程，請等老師把你加入修課名單。</p>'}</div><div class="card"><h3>最近提問</h3>${q.slice(-4).reverse().map(x=>row('play',x.q,cname(x.cid)+' · '+x.at,pill(x.hit?'命中':'查無依據'))).join('')||'<p class="emp">還沒有提問紀錄</p>'}</div></section><div class="card it">${I('chat')}<div><b>LINE 提問</b><small>輸入問題，搜尋課程內容，快速回到重點片段</small></div><button class="btn g" data-go="#/app/line">前往 LINE 提問</button></div>`,'home')};
+V.student_courses=()=>shell('我的課程','觀看影片並向 AI 提問',`<div class="card"><h3>目前課程</h3>${myCourses().map(c=>`<div class="it" style="flex-wrap:wrap">${I('book')}<div style="min-width:160px"><b>${esc(c.name)}</b><small>${esc(c.desc)}</small><div class="bar" style="margin:9px 0 3px"><i style="width:${prog(c)}%"></i></div><small>${vids(c.id).length} 部影片 · 完成 ${prog(c)}%</small></div><button class="btn s" data-a="askta" data-i="${c.id}">詢問助教</button><button class="btn s p" data-go="#/app/course/${c.id}">進入課程 →</button></div>`).join('')||'<p class="emp">目前沒有課程</p>'}</div>`,'courses');
+V.student_course=cid=>{const c=course(cid);if(!c||!myCourses().includes(c))return V.student_courses();const vs=vids(cid);let v=video(play.vid);if(!v||!v.courses.includes(cid)){v=vs[0];play={vid:v?.id,t:0,on:false,sp:1}}
+const cs=S.chats.filter(x=>x.uid===S.me&&x.cid===cid),h=cs.find(x=>x.id===ui.chat),w=S.watched[S.me]||[],u=me();
+return shell(esc(c.name),'觀看影片並向 AI 提問',`<p style="margin-bottom:14px;display:flex;gap:10px"><button class="btn s" data-go="#/app/courses">← 返回課程清單</button><button class="btn s" data-a="askta" data-i="${cid}">詢問助教</button></p><div class="learn"><div>${v?`<div class="pl" id="pl"></div><div class="card" style="margin-top:12px;padding:13px 18px"><b>${esc(v.title)}</b><br><small class="sub">${w.includes(v.id)?'✓ 已看完':v.status==='完成'?'✓ 可提問':v.status}</small></div>`:'<div class="card emp">這門課還沒有影片</div>'}
+<section class="card qa"><div class="pr"><b style="color:#ff7d57">AI 問答</b><button class="lnk o" data-a="newchat">＋ 新對話</button></div>${cs.length?`<div style="padding-top:0"><small class="sub">最近對話</small>${cs.slice(-5).reverse().map(x=>`<button class="it ${x.id===ui.chat?'on':''}" style="margin:5px 0 0;padding:7px 12px" data-a="chat" data-i="${x.id}"><div>${esc(x.msgs[0]?.text||'新對話')}</div><small>${x.date.slice(5)}</small></button>`).join('')}</div>`:''}<div class="log" id="log">${(h?.msgs||[]).map(m=>m.role==='u'?`<div class="msg u">${esc(m.text)}</div>`:`<div class="msg a">${esc(m.text).replace(/\n/g,'<br>')}${m.src.length?`<p class="sub" style="margin-top:12px">參考課程片段（共 ${m.src.length} 段）</p>`:''}${m.src.map(s=>`<button class="src" data-a="jump" data-i="${s.v}" data-t="${s.t}"><em>${mm(s.t)}–${mm(s.end)}</em><b>${esc(video(s.v)?.title||'內容已下架')}</b> · ${esc(s.text.slice(0,42))}…<small class="sub">　相似度 ${s.s}</small></button>`).join('')}</div>`).join('')}${ui.wait?'<div class="msg a dt"><i></i><i></i><i></i> AI 正在搜尋課程片段並整理答案…</div>':!h?`<p class="emp">試著問：「${cid==='c2'?'OpenCV 和 YOLO 有什麼差異？':'什麼是大語言模型？'}」</p>`:''}</div>
+<div class="ask"><form data-f="ask" data-i="${cid}"><input class="in" id="q" name="q" maxlength="50" placeholder="輸入問題，按 Enter 送出" aria-label="輸入問題" autocomplete="off" ${ui.wait?'disabled':''}><button class="btn p" ${ui.wait?'disabled':''}>送出</button></form><small><span>${limit(u)===-1?'不限提問次數':`每天可提問 ${limit(u)} 次（網頁與 LINE 合併計算），今天已用 ${usedToday(u.id)} 次`}</span><span id="cnt">0 / 50</span></small></div></section></div>
+<div><h3 class="sub" style="margin-bottom:9px">影片清單</h3>${vs.map(x=>`<button class="it ${x.id===v.id?'on':''}" data-a="pick" data-i="${x.id}">${I('play')}<div><b>${esc(x.title)}</b>${pill(x.status==='完成'?(w.includes(x.id)?'已看完':'可提問'):x.status)}</div><small>${mm(x.dur)}</small></button>`).join('')}</div></div>`,'courses')};
+const fakeQR=()=>{let r='',k=7;const f=(x,y)=>(x<7&&y<7)||(x>13&&y<7)||(x<7&&y>13);for(let y=0;y<21;y++)for(let x=0;x<21;x++){k=(k*73+41)%997;if(!f(x,y)&&k%2)r+=`M${x} ${y}h1v1h-1z`}const e=(x,y)=>`<path d="M${x} ${y}h7v7h-7zM${x+1} ${y+1}v5h5v-5z" fill-rule="evenodd"/><path d="M${x+2} ${y+2}h3v3h-3z"/>`;return `<div class="qr"><svg viewBox="0 0 21 21" role="img" aria-label="QR code 示意圖"><path d="${r}"/>${e(0,0)}${e(14,0)}${e(0,14)}</svg></div><p class="c sub">示意圖，無法掃描</p>`};
+V.student_line=()=>{const u=me();ui.code??='FF-'+Math.random().toString(36).slice(2,10).toUpperCase();ui.lm??=[{t:'歡迎加入 FocusFlow！請貼上綁定碼完成帳號綁定。'}];
+return shell('LINE 提問','用手機 LINE 詢問課程內容',`<div class="g2"><div class="card"><h3>LINE 提問${u.line?pill('已綁定'):''}</h3>${u.line?`<p>帳號已綁定。在右側輸入「切換課程」選課，再直接提問。</p><br><button class="btn d" data-a="unbind">解除 LINE 綁定</button>`:`${row('chat','1. 加入 LINE 官方帳號','用手機掃描 QR code','')}${row('clip','2. 取得綁定碼','系統產生一次性綁定碼，10 分鐘內有效','')}${row('chart','3. 傳送綁定碼','貼到聊天室並送出','')}<label class="f">你的綁定碼<input class="in" readonly value="${ui.code}"></label><button class="btn p" data-a="copycode">複製</button><br><br>${fakeQR()}`}</div><div><div class="line"><header>FocusFlow（聊天室模擬）</header><div class="m" id="lm">${ui.lm.map(m=>`<p class="${m.u?'u':''}">${esc(m.t)}</p>`).join('')}</div><form data-f="line"><input name="q" placeholder="輸入訊息" aria-label="LINE 訊息" autocomplete="off"><button>傳送</button></form></div><p class="sub" style="margin-top:8px">練習版以模擬聊天室代替真正的 LINE Bot。</p></div></div>`,'line')};
+V.student_shorts=()=>{const a=S.shorts.filter(k=>k.status==='已上架'&&myCourses().some(c=>c.id===k.cid));return shell('教學短片','由同學常問的問題製作的複習短片',a.length?`<div class="wall">${a.map(k=>`<button class="card sh" data-a="short" data-i="${k.id}"><div class="ph"><span>AI 生成示意</span>${esc(k.title)}<br><br>▶</div><div><b>${esc(k.title)}</b><small>${esc(cname(k.cid))}</small><small>${k.date}</small></div></button>`).join('')}</div>`:'<div class="card emp">目前沒有審核通過的短片</div>','shorts')};
+// ===== 教師 =====
+V.teacher_home=()=>{const cs=taught(),vs=S.videos.filter(v=>cs.some(c=>v.courses.includes(c.id))),q=S.qlog.filter(x=>cs.some(c=>c.id===x.cid)),n={};q.forEach(x=>x.refs.forEach(r=>n[r]=(n[r]||0)+1));
+return shell('總覽','管理課程與影片',kpi([['課程數量',cs.length,'目前授課中的課程'],['影片數量',vs.length,'課程中的影片'],['AI 片段',vs.reduce((a,v)=>a+segN(v),0),'可供 AI 搜尋的片段'],['學生提問',q.length,'累計提問次數']])+`<div class="g2 st"><div class="card"><h3>最近上傳的影片<button class="lnk o" data-go="#/app/manage">查看全部</button></h3>${vs.slice().sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,4).map(v=>row('film',v.title,cname(v.courses[0]),pill(v.status))).join('')||'<p class="emp">還沒有影片</p>'}</div><div class="card"><h3>最常被引用的影片</h3>${Object.entries(n).filter(([k])=>video(k)).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([k,c])=>row('chart',video(k).title,cname(video(k).courses[0]),`<b style="color:var(--or)">${c} 次</b>`)).join('')||'<p class="emp">還沒有引用紀錄</p>'}</div></div><button class="card it" data-go="#/app/upload">${I('up')}<div><b>上傳新影片</b><small>上傳後系統會建立 AI 搜尋索引</small></div>→</button>`,'home')};
+V.teacher_manage=()=>{const ad=me().role==='admin';return shell(ad?'課程':'課程管理','課程、影片與修課學生',`<div class="head"><h2>課程列表</h2><div><button class="btn" data-a="refresh">${I('re')}重新整理</button><button class="btn p" data-a="editc" data-i="">＋ 新增課程</button></div></div><div class="card tw"><table><tr><th>課程名稱<th>${ad?'授課教師':''}<th>狀態<th>影片數<th>建立日期<th></tr>${taught().map(c=>`<tr><td><button data-a="exp" data-i="${c.id}" aria-expanded="${ui.exp===c.id}" style="text-align:left"><b>${ui.exp===c.id?'⌄':'›'}　${esc(c.name)}</b><small>　　${esc(c.desc)}</small></button><td>${ad?esc(user(c.teacher).name):''}<td>${pill(c.status)}<td>${vids(c.id).length}<td>${c.date}<td style="white-space:nowrap"><button class="btn s" data-a="stu" data-i="${c.id}">學生</button><button class="btn s" data-a="editc" data-i="${c.id}">編輯</button><button class="btn s d" data-a="delc" data-i="${c.id}">刪除</button></tr>${ui.exp===c.id?`<tr><td colspan="6"><p style="text-align:right"><button class="btn s" data-a="mount" data-i="${c.id}">掛載既有影片</button></p>${vids(c.id).map(v=>row('film',v.title,`${segN(v)} 個片段 · ${v.date}`,pill(v.status)+(v.courses[0]===c.id?`<button class="btn s d" data-a="delv" data-i="${v.id}">刪除</button>`:`<button class="btn s" data-a="unmount" data-i="${v.id}" data-t="${c.id}">解除</button>`))).join('')||'<p class="emp">還沒有影片</p>'}</tr>`:''}`).join('')}</table></div>`,'manage')};
+V.admin_manage=V.teacher_manage;
+V.teacher_upload=()=>{const j=ui.job;return shell('上傳影片','影片上傳後建立 AI 索引',`<div class="g2"><div><label class="drop" id="drop"><input type="file" id="file" accept="video/mp4,video/quicktime,.mkv" multiple>${I('up')}<br><b>${ui.files?.length?esc(ui.files.map(f=>f.name).join('、')):'拖曳影片至此'}</b><p class="sub">或點擊選擇檔案<br>支援 MP4、MOV、MKV，單支最大 500 MB，一次最多 10 支</p></label><div class="card" style="margin-top:16px"><h3>處理進度</h3>${['上傳影片','排隊等待','轉文字與建立索引','完成'].map((s,i)=>`<div class="step ${j>=i?'on':''}"><i>${j>i||j===3?'✓':i+1}</i>${s}</div>`).join('')}</div></div>
+<form class="card" data-f="upload"><label class="f">課程<select class="in" name="cid">${opt(taught().map(c=>[c.id,c.name]))}</select></label><label class="f">影片標題（選填，單支影片時使用）<input class="in" name="title" placeholder="例如：第三講：邏輯迴歸"></label><label class="f">逐字稿（每行「分:秒 內容」，用來建立真正可搜尋的索引）<textarea class="in" name="tr" rows="6" placeholder="0:00 今天要介紹邏輯迴歸&#10;1:30 邏輯迴歸常用於分類問題"></textarea></label><button class="btn p w" ${j!=null&&j<3?'disabled':''}>${I('up')}上傳影片並建立 AI 索引</button><p class="sub" style="margin-top:12px">練習版沒有接語音辨識，影片只留在這個瀏覽器分頁，重新整理後需再次選檔。沒有逐字稿的影片會標為 0 個片段。</p></form></div>`,'upload')};
+const topics=cid=>{const m={};S.qlog.filter(x=>x.cid===cid&&x.hit).forEach(x=>{const k=x.refs[0],g=m[k]??={q:x.q,n:0,u:new Set,ask:new Set};g.n++;g.u.add(x.uid);g.ask.add(x.q)});return Object.values(m).sort((a,b)=>b.u.size-a.u.size||b.n-a.n)};
+const META=['圖書館與館員','拼圖與線索'];
+function scriptText(s){const h=search(s.topic,s.cid,3),a=['開場提問','情境','核心概念','舉例','轉折','補充','重點整理','結尾'],b=[`你有沒有想過：${s.topic}`,`把它想像成「${META[s.meta]}」。`,...h.map(x=>x.text),'光看結論還不夠，要回到課程片段確認。','記住今天的重點，考前再看一次。','想知道更多，回到課程影片繼續看！'].slice(0,8);
+return `主題：${s.topic}　第 ${s.ver} 版\n視覺隱喻：${META[s.meta]}${s.fb?'\n已套用回饋：'+s.fb:''}\n\n`+b.map((t,i)=>`【分鏡 ${i+1}】${a[i]}\n口白：${t}`).join('\n\n')+'\n\n引用片段：\n'+h.map(x=>`- ${x.v.title} ${mm(x.t)}–${mm(x.end)}`).join('\n')}
+V.teacher_scripts=()=>{const cs=taught();if(!cs.length)return shell('短影片腳本','','<div class="card emp">請先建立課程</div>','scripts');const cid=cs.some(c=>c.id===ui.sc)?ui.sc:cs[0].id;ui.sc=cid;const ss=S.scripts.filter(s=>s.cid===cid),s=ss.find(x=>x.id===ui.sid)||ss[0],tp=topics(cid),made=s&&s.status!=='證據已凍結，待生成',ks=s?S.shorts.filter(k=>k.sid===s.id):[];
+return shell('短影片腳本','自動選題、生成腳本並審核引用',`<div class="head"><h2>短影片腳本</h2><div><select class="in" data-c="sc" aria-label="課程">${opt(cs.map(c=>[c.id,c.name]),cid)}</select><button class="btn p" data-a="autos">＋ 自動選題建立腳本</button></div></div><div class="g2"><div><div class="card"><h3>腳本 · ${ss.length}</h3>${ss.map(x=>`<button class="it ${x===s?'on':''}" data-a="sel" data-i="${x.id}"><div><b>${esc(x.topic)}</b></div>${pill(x.status)}</button>`).join('')||'<p class="emp">還沒有腳本</p>'}</div><div class="card" style="margin-top:16px"><h3>候選主題</h3>${tp.map((t,i)=>`<button class="it ${ui.tp===i?'on':''}" data-a="tp" data-i="${i}"><div><b>${i+1}. ${esc(t.q)}</b><small>${t.u.size} 人問過 · 共 ${t.n} 次 · 合併 ${t.ask.size} 種問法</small></div></button>`).join('')||'<p class="emp">累積提問後會出現主題</p>'}<button class="btn" data-a="picks" ${tp[ui.tp]?'':'disabled'}>用選定主題建立腳本</button></div></div>
+<div class="card">${s?`<div class="tabs"><button data-a="tab" data-i="0" class="${ui.tab!=1?'on':''}">腳本內容</button><button data-a="tab" data-i="1" class="${ui.tab==1?'on':''}">成品上傳 · ${ks.length}</button></div><h3>${esc(s.topic)}${pill(s.status)}</h3>${!made?`<button class="btn p" data-a="gen" data-i="${s.id}">✦ 生成腳本</button>`:ui.tab!=1?`<p class="sub">視覺隱喻</p><p style="margin:8px 0 14px">${META.map((m,i)=>`<button class="btn s ${s.meta===i?'p':''}" data-a="meta" data-i="${i}" data-t="${s.id}">${m}</button> `).join('')}</p><button class="btn p" data-a="copys" data-i="${s.id}">複製完整腳本</button> <button class="btn" data-a="regen" data-i="${s.id}">這版不要，重新生成</button><pre>${esc(scriptText(s))}</pre>`:`<form data-f="asset" data-i="${s.id}"><label class="f">短影片檔案<input class="in" type="file" name="file" accept="video/*" required></label><label class="f">影片標題<input class="in" name="title" value="${esc(s.topic)}" required></label><label class="f">影片說明（選填）<textarea class="in" name="d"></textarea></label><label class="ck"><input type="checkbox" required>若含 AI 生成畫面或數位分身，已加上全片常駐標示</label><label class="ck"><input type="checkbox" required>若使用教師數位分身，已取得書面同意</label><br><button class="btn p">上傳成品並送審</button></form><br><h3>這份腳本的成品</h3>${ks.map(k=>row('play',k.title,k.date,pill(k.status))).join('')||'<p class="sub">還沒有成品</p>'}`}`:'<p class="emp">先建立一份腳本</p>'}</div></div>`,'scripts')};
+const phone=k=>FILES[k.id]?`<video controls src="${FILES[k.id]}" style="width:100%;max-width:280px;border-radius:14px;display:block;margin:auto"></video>`:`<div class="ph" id="ph" data-i="${k.id}" style="border-radius:16px;max-width:280px;width:100%;margin:auto"><span>AI 生成示意</span><div></div></div>`;
+const REASON=['內容不正確','聲音問題','畫面品質問題','字幕問題','內容不完整','其他'];
+V.teacher_review=()=>{const a=S.shorts.filter(k=>k.status==='待審核'&&taught().some(c=>c.id===k.cid)),k=a.find(x=>x.id===ui.rk)||a[0],r=ui.rv||{step:1};
+return shell('短影片審核','審核短影片並決定是否公開',`<div class="head"><h2>短影片審核頁</h2><button class="btn" data-a="rvreset">重新載入待審清單</button></div>${k||r.step===3?`<label ${r.step===3?'hidden style="display:none"':''} class="f" style="max-width:420px">待審短影片<select class="in" data-c="rk">${opt(a.map(x=>[x.id,x.title+' · '+cname(x.cid)]),k?.id)}</select></label><div class="stp">${['審核短影片','確認送出','完成'].map((t,i)=>`<div class="${r.step>i?'on':''}"><i>${r.step>i+1||r.step===3?'✓':i+1}</i>${t}</div>`).join('')}</div>`:''}<div class="card">${r.step===3?`<div class="emp"><h2>完成</h2><p>${r.ok?'短片已出現在修課學生的短片牆。':'短片已退回，製作教師會收到通知。'}</p><br><button class="btn p" data-a="rvreset">審核下一支</button></div>`:!k?'<p class="emp">目前沒有待審短影片</p>':r.step===2?`<h3>${r.ok?'即將審核通過並對學生公開':'即將退回這支短片'}</h3><p>「${esc(k.title)}」${r.ok?'確認後會出現在修課學生的短片牆。':'退回後學生看不到。理由：'+esc(r.why)}</p><br><button class="btn p" data-a="rvok" data-i="${k.id}">${r.ok?'確認通過並公開':'確認送出'}</button> <button class="btn" data-a="rvback">返回修改</button>`:`<h3>${esc(k.title)}${pill('待審核')}</h3><div class="g2">${phone(k)}<div><p>請播放短片並檢查內容、字幕與 AI 標示。</p><br><button class="btn p" data-a="rvpass">通過並公開給學生</button> <button class="btn" data-a="rvno">不通過</button>${r.no?`<form data-f="reason"><br>${REASON.map(x=>`<label class="ck"><input type="checkbox" name="r" value="${x}">${x}</label>`).join('')}<label class="f">補充說明（選「其他」時必填）<textarea class="in" name="m"></textarea></label><button class="btn p">下一步：確認理由</button></form>`:''}</div></div>`}</div>`,'review')};
+// ===== 管理員 =====
+V.admin_home=()=>{const n=r=>S.users.filter(u=>u.role===r).length,t=S.users.length,st=S.users.filter(u=>u.role==='student'),l=st.length?Math.round(st.filter(u=>u.line).length/st.length*100):0;
+return shell('系統總覽','監控整體系統運作',kpi([['使用者總數',t,`學生 ${n('student')} · 教師 ${n('teacher')} · 管理員 ${n('admin')}`],['影片總數',S.videos.length,'全站課程'],['索引片段',S.videos.reduce((a,v)=>a+segN(v),0),'可供 AI 搜尋'],['提問總數',S.qlog.length,'累計']])+`<div class="g2 st"><div class="card"><h3>使用者分布<button class="lnk o" data-go="#/app/users">管理</button></h3>${['student','teacher','admin'].map(r=>`<div class="pr"><b>${ROLE[r]}</b><span>${n(r)}</span></div><div class="bar"><i style="width:${n(r)/t*100}%;background:${{student:'var(--info)',teacher:'var(--ok)',admin:'var(--or)'}[r]}"></i></div>`).join('')}<div class="pr"><b>學生 LINE 綁定率</b><span>${l}%</span></div><div class="bar"><i style="width:${l}%"></i></div></div><div class="card"><h3>系統服務</h3>${[['資料庫','瀏覽器 localStorage','正常'],['AI 問答','本機片段檢索','正常'],['LINE Bot','聊天室模擬','模擬中'],['語音轉文字 Pipeline','以手動逐字稿代替','模擬中'],['YouTube 自動上傳','未串接','模擬中']].map(x=>row('chart',x[0],x[1],pill(x[2]))).join('')}</div></div>`,'home')};
+V.admin_users=()=>shell('使用者','管理帳號與提問額度',`<div class="head"><h2>使用者管理</h2><div><button class="btn" data-a="refresh">${I('re')}重新整理</button><button class="btn p" data-a="editu" data-i="">＋ 新增使用者</button></div></div><div class="card tw"><table><tr><th>姓名<th>EMAIL<th>身分<th>修課數<th>提問數<th>狀態<th>加入日期<th></tr>${S.users.map(u=>`<tr><td><b>${esc(u.name)}</b><td>${esc(u.email)}<td>${ROLE[u.role]}<td>${S.courses.filter(c=>c.students.includes(u.id)).length}<td>${S.qlog.filter(q=>q.uid===u.id).length}<td>${pill(u.on?'啟用':'停用')}<td>${u.joined}<td><button class="btn s" data-a="editu" data-i="${u.id}">編輯</button></tr>`).join('')}</table></div>`,'users');
+V.admin_videos=()=>shell('影片','全站影片與索引狀態',`<div class="card tw"><table><tr><th>影片名稱<th>課程<th>教師<th>狀態<th>片段數<th>建立日期<th></tr>${S.videos.map(v=>`<tr><td><b>${esc(v.title)}</b><td>${esc(v.courses.map(cname).join('、')||'—')}<td>${esc(user(course(v.courses[0])?.teacher).name)}<td>${pill(v.status)}<td>${segN(v)}<td>${v.date}<td><button class="btn s d" data-a="delv" data-i="${v.id}">刪除</button></tr>`).join('')}</table></div>`,'videos');
+const TYPES=['登入／帳號','課程或影片','AI 問答','LINE Bot','教學短片','畫面操作','其他'],RS=['待處理','處理中','已解決','已結案'];
+V.admin_reports=()=>{const f=ui.rf||{},a=S.reports.filter(r=>(!f.type||r.type===f.type)&&(!f.level||r.level===f.level)&&(!f.status||r.status===f.status));return shell('問題回報','學生與教師回報的問題與建議',`<div class="head"><h2>問題回報列表</h2><div>${[['type','全部類型',TYPES],['level','全部影響程度',['低','中','高']],['status','全部狀態',RS]].map(([k,l,o])=>`<select class="in" data-c="rf" data-i="${k}" aria-label="${l}">${opt([['',l],...o],f[k]||'')}</select>`).join('')}</div></div><div class="card tw"><table><tr><th>提交者<th>類型<th>影響<th>內容<th>附件<th>狀態<th>時間</tr>${a.map(r=>`<tr><td><b>${esc(user(r.uid).name)}</b><td>${esc(r.type)}<td>${pill(r.level)}<td>${esc(r.body)}<td>${(r.pics||[]).map((_,i)=>`<button class="lnk" data-a="pic" data-i="${r.id}" data-t="${i}">截圖${i+1}</button> `).join('')||'—'}<td><select class="in" data-c="rs" data-i="${r.id}" aria-label="狀態">${opt(RS,r.status)}</select><td>${r.at}</tr>`).join('')}</table>${a.length?'':'<p class="emp">沒有符合的回報</p>'}</div>`,'reports')};
+V.admin_stats=()=>{const n=new Date(),m=S.events.filter(e=>{const d=new Date(e.at);return d.getMonth()===n.getMonth()&&d.getFullYear()===n.getFullYear()}),c=t=>m.filter(e=>e.type===t).length;return shell('使用統計','使用紀錄與統計',kpi([['登入（本月）',c('登入'),'登入次數'],['影片（本月）',c('點開影片'),'影片點開次數'],['提問（本月）',c('提問'),'提問次數'],['短影音（本月）',c('短影音'),'查看次數']])+`<div class="card tw"><table><tr><th>事件<th>使用者<th>課程<th>日期</tr>${S.events.slice(0,60).map(e=>`<tr><td>${pill(e.type)}<td>${esc(user(e.uid).name)}<td>${e.cid?esc(cname(e.cid)):'—'}<td>${e.at}</tr>`).join('')}</table></div>`,'stats')};
+const profile=()=>{const u=me();return shell('個人資料','管理你的帳號',`<div class="g2"><form class="card" data-f="profile"><h3>基本資料</h3><label class="f">頭像（JPEG、PNG、WebP）<input class="in" type="file" id="photo" accept="image/jpeg,image/png,image/webp"></label><label class="f">姓名<input class="in" name="name" value="${esc(u.name)}" required maxlength="30"></label><label class="f">EMAIL<input class="in" type="email" name="email" value="${esc(u.email)}" required></label><button class="btn p">儲存</button></form><div class="card"><h3>練習版資料</h3><p class="sub">所有資料只存在這個瀏覽器。重設後會回到最初的示範資料並登出。練習版沒有真正的密碼驗證，所以沒有變更密碼功能。</p><br><button class="btn d" data-a="resetq">重設示範資料</button></div></div>`,'')};
+
+// ===== 路由與播放器 =====
+function render(){clearInterval(timer);timer=null;const h=location.hash||'#/',p=h.slice(2).split('/'),u=me();let html;
+ if(p[0]==='app'){if(!u){location.replace('#/login');return}const k=p[1]||'home';html=k==='profile'?profile():(V[u.role+'_'+k]||V[u.role+'_home'])(p[2])}
+ else html=p[0]==='login'?login():p[0]==='register'?register():p[0]==='admin'?adminLogin():home();
+ $('#app').innerHTML=html;drawPl();anim();const l=$('#log');if(l)l.scrollTop=l.scrollHeight;const m=$('#lm');if(m)m.scrollTop=m.scrollHeight}
+function done(v){const w=S.watched[S.me]??=[];if(!w.includes(v.id)){w.push(v.id);save();toast('已看完，課程進度已更新')}}
+function drawPl(){const b=$('#pl');if(!b)return;const v=video(play.vid);if(!v)return;
+ if(FILES[v.id]){b.innerHTML=`<video controls src="${FILES[v.id]}"></video>`;const x=b.firstChild;x.onloadedmetadata=()=>{x.currentTime=Math.min(play.t,x.duration||0)};x.onended=()=>done(v);return}
+ b.innerHTML=`<div class="scr"><small>${esc(v.title)}</small><h2></h2><p></p></div><div class="ctl"><button class="btn s" data-a="pp"></button><input type="range" min="0" max="${v.dur}" aria-label="播放進度"><span></span><button class="btn s" data-a="sp"></button></div>`;tick(0);
+ b.querySelector('input').oninput=e=>{play.t=+e.target.value;tick(0)};if(play.on)run()}
+function run(){clearInterval(timer);timer=setInterval(()=>tick(.25*play.sp),250)}
+function tick(d){const v=video(play.vid),b=$('#pl');if(!v||!b)return clearInterval(timer);play.t=Math.min(v.dur,play.t+d);const s=v.segs.filter(x=>x.t<=play.t).pop(),[a,...r]=(s?.text||'這支影片沒有逐字稿').split(/(?<=[。；])/);
+ const h=b.querySelector('h2');if(h.textContent!==a){h.textContent=a;b.querySelector('p').textContent=r.join('')}
+ b.querySelector('input').value=play.t;b.querySelector('.ctl span').textContent=mm(play.t)+' / '+mm(v.dur);b.querySelector('[data-a=pp]').textContent=play.on?'❚❚ 暫停':'▶ 播放';b.querySelector('[data-a=sp]').textContent=play.sp+'x';
+ if(play.t>=v.dur&&play.on){play.on=false;clearInterval(timer);b.querySelector('[data-a=pp]').textContent='▶ 播放';play.t=0;done(v)}}
+let at;function anim(){clearInterval(at);const p=$('#ph');if(!p)return;const k=S.shorts.find(x=>x.id===p.dataset.i),d=p.querySelector('div');let i=0;const f=()=>d.textContent=k.lines[i++%k.lines.length];f();at=setInterval(()=>p.isConnected?f():clearInterval(at),2000)}
+const go=h=>{closeM();location.hash===h?render():location.hash=h};
+const upd=()=>{save();closeM();render()};
+function signIn(u){S.me=u.id;ui={};play={vid:null,t:0,on:false,sp:1};log('登入');save();go('#/app/home')}
+function mkScript(t){if(S.scripts.some(s=>s.cid===ui.sc&&s.topic===t.q))return toast('這個主題已經有腳本');const s={id:id(),cid:ui.sc,topic:t.q,ver:1,status:'證據已凍結，待生成',meta:0};S.scripts.push(s);ui.sid=s.id;ui.tab=0;ui.tp=null;upd()}
+const stuM=(cid,m='')=>{const c=course(cid);modal(mh('修課學生管理')+`<p class="sub">${esc(c.name)} · 請輸入完整 Email</p><form data-f="addstu" data-i="${cid}" style="display:flex;gap:8px;margin:12px 0"><input class="in" style="margin:0" type="email" name="email" placeholder="student@example.com" required aria-label="學生 Email"><button class="btn p">加入學生</button></form><label class="btn s">匯入 CSV 名單<input type="file" accept=".csv" id="csv" data-i="${cid}" hidden></label><p class="sub" style="margin:8px 0 14px">第一列欄位：姓名、Email、學號，最多 200 筆</p>${m?`<p class="pill">${esc(m)}</p><br><br>`:''}${c.students.map(s=>row('users',user(s).name,user(s).email||'',`<button class="btn s d" data-a="rmstu" data-i="${cid}" data-t="${s}">撤銷資格</button>`)).join('')||'<p class="emp">還沒有學生</p>'}`)};
+const delVideo=v=>{S.videos=S.videos.filter(x=>x.id!==v)};
+// ===== 點擊 =====
+const A={
+close:closeM,role:i=>{ui.role=i;render()},logout(){S.me=null;ui={};save();go('#/login')},refresh(){render();toast('已更新')},
+forgot(){modal(mh('忘記密碼')+`<p>原系統會寄出 6 位數驗證碼。練習版沒有寄信功能，直接輸入任意 4 個字以上即可登入。</p><div class="acts"><button class="btn p" data-a="close">回到登入</button></div>`)},
+notes(){const u=me(),a=myNotes();modal(mh('通知')+(u.role==='admin'?`<form data-f="ann"><b>發送系統公告</b><label class="f">標題<input class="in" name="t" required></label><label class="f">內容<textarea class="in" name="b" required></textarea></label><label class="ck"><input type="checkbox" name="u">緊急公告</label><button class="btn p">發送</button></form><br>`:'')+(a.length?`<p style="text-align:right;margin-bottom:8px"><button class="lnk" data-a="readall">全部標為已讀</button></p>`:'<p class="emp">沒有通知</p>')+a.slice().reverse().map(n=>`<button class="it ${n.read.includes(u.id)?'':'on'}" data-a="read" data-i="${n.id}"><div><b>${n.urgent?'【緊急】':''}${esc(n.title)}</b><small>${esc(n.body)}<br>${n.at}</small></div></button>`).join(''))},
+read(i){const n=S.notes.find(x=>x.id===i);if(!n.read.includes(S.me))n.read.push(S.me);save();if(n.go)return go(n.go);render();A.notes()},readall(){myNotes().forEach(n=>n.read.includes(S.me)||n.read.push(S.me));save();render();A.notes()},
+feedback(){modal(mh('意見回饋')+`<form data-f="feedback"><label class="f">整體感想<textarea class="in" name="b" required></textarea></label><div class="acts"><button class="btn p">送出</button></div></form>`)},
+report(){modal(mh('回報問題')+`<form data-f="report"><label class="f">回報類型<select class="in" name="type">${opt(TYPES)}</select></label><label class="f">影響程度<select class="in" name="level">${opt(['低','中','高'])}</select></label><label class="f">遇到的狀況<textarea class="in" name="b" required></textarea></label><label class="f">截圖（最多 3 張）<input class="in" type="file" name="p" accept="image/jpeg,image/png,image/webp" multiple></label><div class="acts"><button class="btn p">送出</button></div></form>`)},
+pic(i,t){modal(mh('附件預覽')+`<img alt="回報截圖" style="width:100%" src="${esc(S.reports.find(r=>r.id===i).pics[t])}">`)},
+askta(i){modal(mh('詢問助教')+`${fakeQR()}<p class="c">在 LINE 詢問「${esc(cname(i))}」</p><div class="acts" style="justify-content:center"><button class="btn g" data-a="taline" data-i="${i}">開啟聊天室模擬</button></div>`)},
+taline(i){me().line=true;ui.lc=i;ui.lm=[{t:`帳號綁定成功，已切換到「${cname(i)}」。請直接輸入問題。`}];save();go('#/app/line')},
+unbind(){me().line=false;ui.lm=ui.code=ui.lc=null;upd()},copycode(){copy(ui.code)},
+pick(i){play={vid:i,t:0,on:true,sp:play.sp};log('點開影片',video(i).courses[0]);save();render()},jump(i,t){if(!video(i))return toast('內容已下架');play={vid:i,t:+t,on:true,sp:1};render();$('#pl').scrollIntoView({block:'center'});toast('已跳到 '+mm(+t))},
+pp(){play.on=!play.on;play.on?run():clearInterval(timer);tick(0)},sp(){play.sp={1:2,2:10,10:1}[play.sp];tick(0)},
+newchat(){ui.chat=null;render();$('#q')?.focus()},chat(i){ui.chat=i;render()},
+short(i){const k=S.shorts.find(x=>x.id===i);log('短影音',k.cid);save();modal(mh(k.title)+phone(k));anim()},
+exp(i){ui.exp=ui.exp===i?null:i;render()},stu:i=>stuM(i),rmstu(i,t){const c=course(i);c.students=c.students.filter(x=>x!==t);save();render();stuM(i,'已撤銷資格')},
+editc(i){const c=course(i)||{name:'',desc:'',status:'草稿',teacher:me().role==='teacher'?S.me:S.users.find(u=>u.role==='teacher')?.id};modal(mh(i?'編輯課程':'新增課程')+`<form data-f="course" data-i="${i}"><label class="f">課程名稱<input class="in" name="name" value="${esc(c.name)}" required maxlength="60"></label><label class="f">課程描述<textarea class="in" name="desc">${esc(c.desc)}</textarea></label><label class="f">狀態<select class="in" name="status">${opt(['草稿','已發布','已封存'],c.status)}</select></label>${me().role==='admin'?`<label class="f">授課教師<select class="in" name="teacher">${opt(S.users.filter(u=>u.role==='teacher').map(u=>[u.id,u.name]),c.teacher)}</select></label>`:''}<div class="acts"><button type="button" class="btn" data-a="close">取消</button><button class="btn p">儲存</button></div></form>`)},
+delc(i){confirmM('確認刪除課程',`刪除「${course(i).name}」會一併移除影片、AI 片段、選課與提問紀錄，而且無法復原。`,'delc2',i)},
+delc2(i){S.courses=S.courses.filter(c=>c.id!==i);S.videos=S.videos.filter(v=>v.courses[0]!==i);S.videos.forEach(v=>v.courses=v.courses.filter(c=>c!==i));for(const k of['qlog','chats','scripts','shorts'])S[k]=S[k].filter(x=>x.cid!==i);upd()},
+delv(i){confirmM('確認刪除影片',`「${video(i).title}」與它的 AI 片段會被永久刪除，過去的提問紀錄會保留。`,'delv2',i)},delv2(i){delVideo(i);upd()},
+unmount(i,t){video(i).courses=video(i).courses.filter(c=>c!==t);upd()},
+mount(i){const a=S.videos.filter(v=>!v.courses.includes(i)&&taught().some(c=>v.courses.includes(c.id)));modal(mh('掛載既有影片')+(a.map(v=>row('film',v.title,cname(v.courses[0]),`<button class="btn s p" data-a="mount2" data-i="${v.id}" data-t="${i}">掛載</button>`)).join('')||'<p class="emp">沒有可掛載的影片</p>'))},mount2(i,t){video(i).courses.push(t);upd()},
+sel(i){ui.sid=i;render()},tab(i){ui.tab=+i;render()},tp(i){ui.tp=+i;render()},picks(){mkScript(topics(ui.sc)[ui.tp])},
+autos(){const t=topics(ui.sc).find(t=>!S.scripts.some(s=>s.cid===ui.sc&&s.topic===t.q));t?mkScript(t):toast('沒有新的主題可以建立')},
+gen(i){S.scripts.find(s=>s.id===i).status='已生成';upd()},meta(i,t){S.scripts.find(s=>s.id===t).meta=+i;upd()},copys(i){copy(scriptText(S.scripts.find(s=>s.id===i)))},
+regen(i){modal(mh('重新生成腳本')+`<form data-f="regen" data-i="${i}"><label class="f">回饋類型<select class="in" name="k">${opt(['口白太長','內容不夠清楚','比喻不適合','其他'])}</select></label><label class="f">想修改的地方<textarea class="in" name="m" required></textarea></label><div class="acts"><button class="btn p">重新生成</button></div></form>`)},
+rvreset(){ui.rv=ui.rk=null;render()},rvpass(){ui.rv={step:2,ok:true};render()},rvno(){ui.rv={step:1,no:true};render()},rvback(){ui.rv={step:1,no:!ui.rv.ok};render()},
+rvok(i){const k=S.shorts.find(x=>x.id===i),r=ui.rv;k.status=r.ok?'已上架':'已退回';const s=S.scripts.find(x=>x.id===k.sid);if(s&&r.ok)s.status='已上架';if(!r.ok)S.notes.push({id:id(),to:course(k.cid).teacher,title:'短影片被退回',body:`「${k.title}」：${r.why}`,at:today(),read:[],go:'#/app/scripts'});ui.rv={step:3,ok:r.ok};upd()},
+editu(i){const u=S.users.find(x=>x.id===i)||{name:'',email:'',role:'student',limit:null,on:true};modal(mh(i?'編輯使用者':'新增使用者')+`<form data-f="user" data-i="${i}"><label class="f">姓名<input class="in" name="name" value="${esc(u.name)}" required></label><label class="f">EMAIL<input class="in" type="email" name="email" value="${esc(u.email)}" required ${i?'readonly':''}></label><label class="f">身分<select class="in" name="role">${opt(Object.entries(ROLE),u.role)}</select></label><label class="f">每日提問上限（空白為全站預設 5 次，-1 為不限）<input class="in" type="number" min="-1" max="999" name="limit" value="${u.limit??''}"></label><label class="ck"><input type="checkbox" name="on" ${u.on?'checked':''}>帳號啟用</label><div class="acts"><button class="btn p">儲存</button></div></form>`)},
+resetq(){confirmM('重設示範資料','你在這個瀏覽器新增的資料會全部清除，無法復原。','reset2','')},reset2(){S=Object.assign(clone(SEED),{me:null});S.chats=[];ui={};save();go('#/login')}
+};
+function copy(t){const fb=()=>{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();toast(ok?'已複製':'無法自動複製，請手動選取')};navigator.clipboard?navigator.clipboard.writeText(t).then(()=>toast('已複製'),fb):fb()}
+document.addEventListener('click',e=>{if(e.target.className==='mask')return closeM();const g=e.target.closest('[data-go]');if(g)return go(g.dataset.go);const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](b.dataset.i,b.dataset.t)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+const img=(f,m)=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),i=new Image;i.onload=()=>{const k=Math.min(1,m/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.75))};i.onerror=no;i.src=u});
+document.addEventListener('input',e=>{if(e.target.id==='q')$('#cnt').textContent=e.target.value.length+' / 50'});
+function setFiles(l){const a=[...l];if(a.length>10)return toast('一次最多 10 支');if(a.some(f=>f.size>500*1048576))return toast('單支影片不可超過 500 MB');if(a.some(f=>!/\.(mp4|mov|mkv)$/i.test(f.name)))return toast('只支援 MP4、MOV、MKV');ui.files=a;ui.job=null;$('#drop b').textContent=a.map(f=>f.name).join('、')||'拖曳影片至此'}
+document.addEventListener('change',async e=>{const t=e.target,c=t.dataset.c;
+ if(c==='sc'){ui.sc=t.value;ui.sid=ui.tp=null;render()}if(c==='rk'){ui.rk=t.value;ui.rv=null;render()}if(c==='rf'){(ui.rf??={})[t.dataset.i]=t.value;render()}if(c==='rs'){S.reports.find(r=>r.id===t.dataset.i).status=t.value;save();toast('狀態已更新')}
+ if(t.id==='file')setFiles(t.files);if(t.id==='photo'&&t.files[0])try{me().photo=await img(t.files[0],160);upd()}catch(x){toast('無法讀取這張圖片')}
+ if(t.id==='csv'&&t.files[0]){const cid=t.dataset.i,L=(await t.files[0].text()).replace(/^\ufeff/,'').split(/\r?\n/).filter(x=>x.trim()).map(x=>x.split(',').map(y=>y.trim().replace(/^"|"$/g,'')));const h=L.shift()||[],n=h.findIndex(x=>x==='姓名'),m=h.findIndex(x=>/^email$/i.test(x));if(n<0||m<0)return toast('第一列需要「姓名」和「Email」欄位');if(L.length>200)return toast('一次最多 200 筆');let a=0,b=0,k=0;for(const r of L){const em=(r[m]||'').toLowerCase();let u=S.users.find(x=>x.email===em);if(!/^\S+@\S+\.\S+$/.test(em)||(u&&u.role!=='student')||(u&&course(cid).students.includes(u.id))){k++;continue}if(!u){u={id:id(),name:r[n]||em,email:em,role:'student',limit:null,on:true,joined:today(),line:false};S.users.push(u);a++}else b++;course(cid).students.push(u.id)}save();render();stuM(cid,`新建 ${a} 筆、加入 ${b} 筆、略過 ${k} 筆`)}});
+for(const n of['dragover','dragleave','drop'])document.addEventListener(n,e=>{const d=e.target.closest?.('#drop');if(!d)return;e.preventDefault();d.classList.toggle('on',n==='dragover');if(n==='drop')setFiles(e.dataTransfer.files)});
+// ===== 表單 =====
+const auth1=(f,roles)=>{const u=S.users.find(x=>x.email===f.email.trim().toLowerCase());if(f.pw.length<4)return toast('請輸入 4 個字以上');if(!u)return toast('找不到這個帳號');if(!u.on)return toast('此帳號已停用');if(!roles.includes(u.role))return toast(roles[0]==='admin'?'此入口僅供管理員使用':'選擇的身分與帳號不符');signIn(u)};
+const F={
+login:f=>auth1(f,[ui.role||'student']),admin:f=>auth1(f,['admin']),
+register(f){const em=f.email.trim().toLowerCase();if(f.pw!==f.pw2)return toast('兩次密碼不一致');if(S.users.some(u=>u.email===em))return toast('這個 Email 已註冊');const u={id:id(),name:f.name.trim(),email:em,role:'student',limit:null,on:true,joined:today(),line:false};if(!u.name)return toast('請輸入姓名');S.users.push(u);signIn(u)},
+ask(f,cid){const q=f.q.trim();if(!q||ui.wait)return;if(!quota(me()))return toast('今天的提問次數已用完');let h=S.chats.find(c=>c.id===ui.chat&&c.cid===cid&&c.uid===S.me);if(!h){h={id:id(),uid:S.me,cid,date:today(),msgs:[]};S.chats.push(h);ui.chat=h.id}const prev=h.msgs.filter(m=>m.role==='u').pop()?.text;h.msgs.push({role:'u',text:q});const a=answer(q,cid,prev);record(q,cid,a);ui.wait=true;save();const st=S.me;render();setTimeout(()=>{ui.wait=false;h.msgs.push(a);save();if(S.me===st&&location.hash.includes('/course/')){render();$('#q')?.focus({preventScroll:true})}},1100)},
+line(f){const q=f.q.trim(),u=me();if(!q)return;const say=t=>ui.lm.push({t});ui.lm.push({t:q,u:1});const cs=myCourses();
+ if(!u.line){if(q===ui.code){u.line=true;say('帳號綁定成功！請先選擇課程：\n'+cs.map((c,i)=>`${i+1}. ${c.name}`).join('\n'))}else say('綁定碼不正確，請重新複製網頁上的綁定碼。')}
+ else if(q==='切換課程'){ui.lc=null;say('請輸入課程編號：\n'+cs.map((c,i)=>`${i+1}. ${c.name}`).join('\n'))}
+ else if(!ui.lc){const c=cs[+q-1];if(c){ui.lc=c.id;say(`已切換到「${c.name}」，請直接輸入問題。`)}else say('請先輸入課程編號：\n'+cs.map((c,i)=>`${i+1}. ${c.name}`).join('\n'))}
+ else if(q.length>50)say('問題最多 50 個字。');else if(!quota(u))say('今天的提問次數已用完。');
+ else{const a=answer(q,ui.lc);record(q,ui.lc,a);say(a.text+(a.src.length?'\n\n參考片段：\n'+a.src.map(s=>`${video(s.v).title} ${mm(s.t)}–${mm(s.end)}`).join('\n'):''))}
+ save();render();$('.line input').focus()},
+course(f,i){const d={name:f.name.trim(),desc:f.desc.trim(),status:f.status};if(!d.name)return toast('請輸入課程名稱');if(f.teacher)d.teacher=f.teacher;if(i)Object.assign(course(i),d);else S.courses.push({id:id(),teacher:S.me,date:today(),students:[],...d});upd();toast('已儲存')},
+addstu(f,i){const u=S.users.find(x=>x.email===f.email.trim().toLowerCase()&&x.role==='student');if(!u)return toast('找不到這個學生帳號');const c=course(i);if(c.students.includes(u.id))return toast('已在名單中');c.students.push(u.id);save();render();stuM(i,'已加入 '+u.name)},
+upload(f){const fs=ui.files||[];if(!fs.length)return toast('請先選擇影片');let segs=[];if(f.tr.trim())try{segs=T(f.tr).sort((a,b)=>a.t-b.t)}catch(e){return toast('逐字稿格式錯誤，每行請用「分:秒 內容」')}if(segs.length&&fs.length>1)return toast('附逐字稿時一次只能上傳一支');
+ const vs=fs.map(x=>({id:id(),title:(fs.length===1&&f.title.trim())||x.name.replace(/\.\w+$/,''),courses:[f.cid],status:'處理中',date:today(),dur:(segs.at(-1)?.t||0)+60,segs}));vs.forEach((v,i)=>{FILES[v.id]=URL.createObjectURL(fs[i]);const x=document.createElement('video');x.preload='metadata';x.onloadedmetadata=()=>{if(isFinite(x.duration)){v.dur=Math.max(1,Math.round(x.duration));save()}};x.src=FILES[v.id]});S.videos.push(...vs);save();ui.files=null;ui.job=0;render();const my=ui;
+ const step=()=>{my.job++;if(my.job===3){vs.forEach(v=>v.status='完成');save();toast('處理完成')}if(ui===my&&location.hash.endsWith('/upload'))render();if(my.job<3)setTimeout(step,1500)};setTimeout(step,1200)},
+regen(f,i){const s=S.scripts.find(x=>x.id===i);s.ver++;s.meta=1-s.meta;s.fb=f.k+'：'+f.m;s.status='已生成';upd();toast('已產生第 '+s.ver+' 版')},
+asset(f,i){const s=S.scripts.find(x=>x.id===i),k={id:id(),sid:i,cid:s.cid,title:f.title,status:'待審核',date:today(),lines:[s.topic,...search(s.topic,s.cid,3).map(h=>h.text.split(/[，。]/)[0])]};if(f.file?.size>500*1048576)return toast('不可超過 500 MB');FILES[k.id]=URL.createObjectURL(f.file);S.shorts.push(k);upd();toast('已送出，請到短影片審核頁審核')},
+reason(f,_,fd){const r=fd.getAll('r'),m=f.m.trim();if(!r.length)return toast('請至少勾選一個理由');if(r.includes('其他')&&!m)return toast('選「其他」時請填寫說明');ui.rv={step:2,ok:false,why:r.join('、')+(m?'（'+m+'）':'')};render()},
+user(f,i){const d={name:f.name.trim(),role:f.role,limit:f.limit===''?null:+f.limit,on:!!f.on};if(i===S.me&&(!d.on||d.role!=='admin'))return toast('不能停用自己或變更自己的身分');if(i)Object.assign(S.users.find(u=>u.id===i),d);else{const em=f.email.trim().toLowerCase();if(S.users.some(u=>u.email===em))return toast('這個 Email 已存在');S.users.push({id:id(),email:em,joined:today(),line:false,...d})}upd();toast('已儲存')},
+ann(f){S.notes.push({id:id(),to:'student',title:f.t,body:f.b,urgent:!!f.u,at:today(),read:[]});save();closeM();toast(`已送達 ${S.users.filter(u=>u.role==='student'&&u.on).length} 位學生`)},
+feedback(f){S.reports.unshift({id:id(),uid:S.me,type:'其他',level:'低',body:'【意見回饋】'+f.b,status:'待處理',at:today()});upd();toast('謝謝你的回饋')},
+async report(f,_,fd){const p=fd.getAll('p').filter(x=>x.size);if(p.length>3)return toast('最多 3 張截圖');let pics;try{pics=await Promise.all(p.map(x=>img(x,900)))}catch(e){return toast('無法讀取截圖')}S.reports.unshift({id:id(),uid:S.me,type:f.type,level:f.level,body:f.b,status:'待處理',at:today(),pics});upd();toast('已送出回報')},
+profile(f){const em=f.email.trim().toLowerCase();if(S.users.some(u=>u.id!==S.me&&u.email===em))return toast('這個 Email 已被使用');if(!f.name.trim())return toast('請輸入姓名');Object.assign(me(),{name:f.name.trim(),email:em});upd();toast('已儲存')}
+};
+document.addEventListener('submit',e=>{const f=e.target;if(!f.dataset.f)return;e.preventDefault();const d=new FormData(f);F[f.dataset.f](Object.fromEntries(d),f.dataset.i,d)});
+addEventListener('hashchange',()=>{closeM();render();scrollTo(0,0)});render();
+</script></body></html>
